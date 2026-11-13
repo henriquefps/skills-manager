@@ -133,7 +133,7 @@ Errors are always JSON. State is re-read from disk on every request (no cache).
 
 ## Visual identity
 
-HFPS olive-neutral theme, Inter (the hfps.dev design system, `hfps-visuals` skill and its
+HFPS olive-neutral theme, Inter (the hfps.dev design system, `hfps-kit` skill (`visuals/`) and its
 `shared.css`; tokens `--bg --card --fg --muted-fg --border
 --line --accent --accent-soft --accent-soft-border`, radius 16/20, eyebrow + title + deck +
 white card). Also support dark mode via `prefers-color-scheme` with the same olive hue (107).
