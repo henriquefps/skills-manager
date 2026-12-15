@@ -1,0 +1,8 @@
+{
+  "external": {
+    "frontend-design": "anthropics/skills",
+    "webapp-testing": "anthropics/skills",
+    "web-design-guidelines": "vercel-labs/agent-skills"
+  },
+  "retired": []
+}

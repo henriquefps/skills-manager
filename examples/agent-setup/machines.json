@@ -1,0 +1,16 @@
+{
+  "desktop": {
+    "ssh": "you@desktop",
+    "shell": "sh"
+  },
+  "laptop": {
+    "ssh": "you@laptop",
+    "shell": "sh",
+    "activate": ["example-inactive-skill"]
+  },
+  "windows-pc": {
+    "ssh": "you@windows-pc",
+    "shell": "cmd",
+    "skip": ["web-design-guidelines"]
+  }
+}
