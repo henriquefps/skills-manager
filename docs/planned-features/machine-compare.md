@@ -1,14 +1,16 @@
 # Planned: compare global skills across paired computers
 
-Status: documented only, not started (2026-11-04). Phase 1 is read only.
+Status: documented only, not started (2026-11-04). Read only: skm compares, it never copies between computers.
 
-Decisions (2026-11-04): no per-machine exclusion needed (any paired machine may receive any skill); updates between
-machines go over SSH. Everything else below is a proposal.
+Keeping skills in line across computers is done with a git repo of your own skills, linked into `~/.agents/skills` on
+every computer ([guide](../sync-across-computers.md), template in `examples/agent-setup/`). This feature answers what
+that repo can't: which computers actually differ, including skills installed from other repos and skills that never
+went into the repo. Everything below is a proposal.
 
 ## Why
 
 Every computer has skm and its own `~/.agents/skills`. Over time they drift: a skill is created or edited on one
-machine and the others never get it. There is no quick way to answer "what does cachyos have that the mac lacks?".
+machine and the others never get it. There is no quick way to answer "what does the desktop have that the laptop lacks?".
 
 Not wanted: realtime sync. Wanted: a button (and a command) that checks all paired computers on demand and shows the
 differences.
@@ -22,8 +24,8 @@ A paired computer is an entry in `~/.config/skm/config.json`:
 ```json
 {
   "machines": [
-    { "name": "cachyos-fps", "ssh": "henriquefps@100.87.163.92", "skm": "skm", "enabled": true },
-    { "name": "win-vm", "ssh": "henrique@100.104.128.114", "enabled": false }
+    { "name": "desktop", "ssh": "you@desktop", "skm": "skm", "enabled": true },
+    { "name": "work-vm", "ssh": "you@work-vm", "enabled": false }
   ]
 }
 ```
@@ -37,7 +39,7 @@ A paired computer is an entry in `~/.config/skm/config.json`:
 - CLI: `skm machines` (list), `skm machines add <name> <ssh>`, `skm machines remove <name>`,
   `skm machines test [name]` (reachability and skm version). UI: a Machines section in Settings.
 
-### Phase 1: compare (read only)
+### Compare
 
 - skm talks to the remote only through the `ssh` binary, `BatchMode=yes`, `ConnectTimeout=8`: no prompts, no new
   dependency, no daemon on the other side.
@@ -53,26 +55,18 @@ A paired computer is an entry in `~/.config/skm/config.json`:
   the UI with a matrix (skills as rows, machines as columns, a cell per status) and the diff on click.
 - No writes of any kind on either side.
 
-### Phase 2: bring in line over SSH
-
-Decided: updating is done over SSH too (same channel as the comparison).
-
-- "Pull from <machine>" and "Push to <machine>" for one skill, following the existing action model: dry-run first, the
-  replaced folder goes to the Trash, plain-text confirmation. Transfer by `ssh` + tar, not a new protocol.
-- A diverged skill is never resolved automatically: the user picks the direction, as with `normalize --keep`.
-
 ## Decisions on the former open questions (2026-11-04)
 
 - `inventory` returns whatever the comparison needs (name, status, hash, active, and more if a later view wants it). No
   fixed minimal set to defend.
 - Windows is assumed to need its own handling (`cmd` quoting, paths, junctions). Treat it as a separate task to verify
-  on the real VM when this is built; do not promise Windows support in Phase 1 before testing there.
+  on the real VM when this is built; do not promise Windows support before testing there.
 - A remote with an old skm is not supported: it must be updated to the new skm first. skm reports "skm too old" with the
   remote version and does nothing else on that machine.
 
 ## Out of scope
 
-- Realtime or scheduled sync, file watchers.
+- Copying skills between computers (the git repo does that), realtime or scheduled sync, file watchers.
 - Comparing project-local skills or instruction files across machines (could follow once global works).
 - Running anything on the remote besides `skm inventory`.
 

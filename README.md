@@ -53,6 +53,11 @@ Check it with `skm --help`.
 The project root is the nearest ancestor of the current directory that has `.git`,
 `.agents` or `.claude`.
 
+A global skill can also be a link from `~/.agents/skills/<name>` to a folder elsewhere, such as a git repo of your
+own skills: its status is `ok`, like a real folder. That is how you keep the same skills on several computers; see
+[Same skills on every computer](docs/sync-across-computers.md) and the template in
+[`examples/agent-setup/`](examples/agent-setup/).
+
 ## Quick start
 
 ```sh

@@ -72,6 +72,10 @@ the text output prints the matching `skm` command for each fix. Show the finding
 `--dry-run` first and only then for real, with the user's agreement (deleted folders go to the system Trash). Hints are
 advisory: an old inactive skill may be kept on purpose.
 
+When the user wants the same skills or global `CLAUDE.md` on several computers, follow skm's guide
+https://github.com/henriquefps/skills-manager/blob/main/docs/sync-across-computers.md: one private git repo of their own skills, linked into
+`~/.agents/skills` on every computer.
+
 ## Instruction files (CLAUDE.md / AGENTS.md)
 
 | Command | Use |
